@@ -43,7 +43,7 @@ const products = [
       { icon: "🥚", text: "Telur kampung segar" },
       { icon: "💛", text: "Aroma vanila yang menggiurkan" },
     ],
-    price: "Mulai Rp 35.000",
+    price: "Mulai Rp 55.000",
     badge: null,
     featured: false,
     waMessage:
@@ -61,7 +61,7 @@ const products = [
       { icon: "🧀", text: "Topping keju double melt" },
       { icon: "🤤", text: "Tekstur kenyal & lembut" },
     ],
-    price: "Mulai Rp 50.000",
+    price: "Mulai Rp 75.000",
     badge: "Spesial",
     featured: false,
     waMessage:
