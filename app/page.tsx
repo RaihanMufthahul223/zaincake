@@ -29,7 +29,7 @@ const products = [
     badge: "Terlaris",
     featured: true,
     waMessage:
-      "Halo ZainCake! Saya mau pesan *Kue Bolen Coklat Keju* 🍫🧀\n\nBoleh info detail harga dan cara pesannya?",
+      "Halo ZainCake! 👋\n\nSaya tertarik memesan:\n\n🍫🧀 *Kue Bolen Coklat Keju*\n💰 Harga: Mulai Rp 45.000\n\n📝 _Pastry berlapis renyah dengan isian coklat pekat & keju leleh yang gurih._\n\n✅ Coklat premium dark & milk blend\n✅ Keju cheddar leleh melimpah\n✅ Kulit pastry berlapis renyah\n\nBoleh bantu konfirmasi ketersediaan & cara pemesanan? 🙏",
   },
   {
     id: "bolujadul",
@@ -47,7 +47,7 @@ const products = [
     badge: null,
     featured: false,
     waMessage:
-      "Halo ZainCake! Saya mau pesan *Kue Bolu Jadul* 🍰\n\nBoleh info detail harga dan cara pesannya?",
+      "Halo ZainCake! 👋\n\nSaya tertarik memesan:\n\n🍰 *Kue Bolu Jadul*\n💰 Harga: Mulai Rp 35.000\n\n📝 _Resep warisan nenek moyang — tekstur lembut mengembang dengan aroma vanila yang nostalgik._\n\n✅ Tepung pilihan berkualitas tinggi\n✅ Telur kampung segar\n✅ Aroma vanila yang menggiurkan\n\nBoleh bantu konfirmasi ketersediaan & cara pemesanan? 🙏",
   },
   {
     id: "boluketan",
@@ -65,7 +65,7 @@ const products = [
     badge: "Spesial",
     featured: false,
     waMessage:
-      "Halo ZainCake! Saya mau pesan *Bolu Ketan Keju* 🧀✨\n\nBoleh info detail harga dan cara pesannya?",
+      "Halo ZainCake! 👋\n\nSaya tertarik memesan:\n\n🧀✨ *Bolu Ketan Keju*\n💰 Harga: Mulai Rp 50.000\n\n📝 _Inovasi unik bolu tepung ketan — tekstur kenyal, lembut & padat rasa, dibalut keju meleleh._\n\n✅ Tepung ketan pilihan spesial\n✅ Topping keju double melt\n✅ Tekstur kenyal & lembut\n\nBoleh bantu konfirmasi ketersediaan & cara pemesanan? 🙏",
   },
   {
     id: "kuesusbuah",
@@ -83,7 +83,7 @@ const products = [
     badge: "Baru",
     featured: false,
     waMessage:
-      "Halo ZainCake! Saya mau pesan *Kue Sus Buah* 🍓🥐\n\nBoleh info detail harga, pilihan buah, dan cara pesannya?",
+      "Halo ZainCake! 👋\n\nSaya tertarik memesan:\n\n🍓🥐 *Kue Sus Buah*\n💰 Harga: Mulai Rp 35.000\n\n📝 _Kulit sus renyah & ringan dengan vla lembut, dimahkotai potongan buah-buahan segar._\n\n✅ Buah segar: stroberi, kiwi, jeruk\n✅ Vla vanilla custard lembut\n✅ Kulit sus renyah & ringan\n\nBoleh bantu konfirmasi ketersediaan, pilihan buah & cara pemesanan? 🙏",
   },
 ];
 
@@ -659,8 +659,36 @@ function Footer() {
 }
 
 // ============================================================
-// MAIN PAGE
+// FLOATING WA BUTTON (mobile)
 // ============================================================
+function FloatingWAButton() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    "Halo ZainCake! 👋\n\nSaya ingin melihat daftar produk & harga terbaru.\nBisa bantu saya? 🍰"
+  )}`;
+
+  return (
+    <a
+      href={waLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${styles.floatingWA} ${visible ? styles.floatingWAVisible : ""}`}
+      aria-label="Chat WhatsApp"
+      id="floating-wa-btn"
+    >
+      <span className={styles.floatingWAIcon}>💬</span>
+      <span className={styles.floatingWALabel}>Pesan Sekarang</span>
+    </a>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -674,6 +702,7 @@ export default function Home() {
         <CtaSection />
       </main>
       <Footer />
+      <FloatingWAButton />
     </>
   );
 }
